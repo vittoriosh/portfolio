@@ -94,7 +94,7 @@ export const PROFILE = {
             id: "south-hampton",
             title: "Commercial Insurance Application",
             summary:
-                "Built at SHF. A 0-to-1 commercial insurance platform — quote and bind coverage online. Frontend → MuleSoft → backend → Salesforce. 100+ policies bound, 1,500+ leads generated.",
+                "Built at SHF. A 0-to-1 commercial insurance platform — quote and bind coverage online. Frontend → MuleSoft → backend → Salesforce. 300+ policies bound, 10k+ leads generated.",
         },
         {
             id: "runcost",
