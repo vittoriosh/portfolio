@@ -7,8 +7,8 @@ export const WORKS = [
         color: "from-blue-600/20",
         description: "Designed and built a 0-to-1 commercial insurance platform that enables businesses to quote and bind coverage online.",
         metrics: [
-            { value: "300+", label: "Policies bound" },
-            { value: "10k+", label: "Leads generated" },
+            { value: "100+", label: "Policies bound" },
+            { value: "1,500+", label: "Leads generated" },
         ],
         caseStudy: true,
         cta: "View details",

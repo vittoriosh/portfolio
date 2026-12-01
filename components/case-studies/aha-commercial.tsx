@@ -22,7 +22,7 @@ const kickerClass = "text-[11px] font-medium uppercase tracking-[0.22em] text-bl
 
 const FACTS = [
     { label: "Timeline", value: "Discovery to production in under 6 months" },
-    { label: "Outcomes", value: "300+ policies bound · 10k+ leads" },
+    { label: "Outcomes", value: "100+ policies bound · 1,500+ leads" },
     { label: "Completion", value: "80%+ of users finish the flow" },
     { label: "Role", value: "Product, data model, front end, integrations" },
     { label: "Stack", value: "Next.js, React, Java, PostgreSQL, AWS" },
@@ -94,7 +94,7 @@ const PHASES = [
         phase: "Launch and iterate",
         who: "Marketing, business",
         did: "Shipped, then watched quote-level tracking and analytics. A sharp drop-off on the first page led to a wider occupation list with keyword matching.",
-        output: "Completion above 80%, 300+ policies bound, 10k+ leads",
+        output: "Completion above 80%, 100+ policies bound, 1,500+ leads",
     },
 ];
 
@@ -501,8 +501,8 @@ export default function AhaCommercialDetails({ onClose }: CaseStudyProps) {
                             <AccordionContent className={bodyClass}>
                                 <ul className="space-y-2 text-black/70">
                                     <li>Shipped quote and bind in under six months from first interviews</li>
-                                    <li>300+ policies bound online</li>
-                                    <li>10k+ leads into Salesforce</li>
+                                    <li>100+ policies bound online</li>
+                                    <li>1,500+ leads into Salesforce</li>
                                     <li>Completion above 80% after the occupation matching change</li>
                                 </ul>
                                 <p className="mt-5">
