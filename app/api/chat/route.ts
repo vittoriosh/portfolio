@@ -96,7 +96,7 @@ function rateLimited(ip: string) {
 const CHAT_TEMPORARILY_DISABLED = true;
 
 const CHAT_OFF_MESSAGE =
-  "Vitto AI is temporarily turned off. Gemini's free key (about 20 credits a day) has been disabled. Jump to a page below, or reach Vittorio at vittorio.shiffman@gmail.com or https://www.linkedin.com/in/vittorio-shiffman-b711952b7.";
+  "Gemini's free key (about 20 credits a day) has been disabled. Jump to a page below, or reach Vittorio at vittorio.shiffman@gmail.com or https://www.linkedin.com/in/vittorio-shiffman-b711952b7.";
 
 export async function POST(req: Request) {
   if (CHAT_TEMPORARILY_DISABLED || process.env.CHAT_DISABLED === "true") {

@@ -13,7 +13,7 @@ export default function PortfolioChat() {
     {
       role: "assistant",
       content:
-        "Vitto AI is temporarily turned off. Gemini's free key (about 20 credits a day) has been disabled. Browse the site with the menu under the profile pill, or reach Vittorio at vittorio.shiffman@gmail.com or https://www.linkedin.com/in/vittorio-shiffman-b711952b7.",
+        "Gemini's free key (about 20 credits a day) has been disabled. Browse the site with the menu under the profile pill, or reach Vittorio at vittorio.shiffman@gmail.com or https://www.linkedin.com/in/vittorio-shiffman-b711952b7.",
     },
   ]);
   const bottomRef = useRef<HTMLDivElement>(null);

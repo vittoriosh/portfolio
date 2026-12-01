@@ -96,7 +96,7 @@ function viewFromPath(path: string): View {
 const GREETING: ChatMessage = {
     role: "assistant",
     content:
-        "Vitto AI is temporarily turned off. Gemini's free key (about 20 credits a day) has been disabled. Browse the site with the menu under the profile pill, or reach Vittorio at vittorio.shiffman@gmail.com or https://www.linkedin.com/in/vittorio-shiffman-b711952b7.",
+        "Gemini's free key (about 20 credits a day) has been disabled. Browse the site with the menu under the profile pill, or reach Vittorio at vittorio.shiffman@gmail.com or https://www.linkedin.com/in/vittorio-shiffman-b711952b7.",
 };
 
 const LINK_PATTERN = /(https?:\/\/[^\s]+)|([\w.+-]+@[\w-]+\.[\w.-]+)/g;
@@ -454,9 +454,6 @@ export default function SiteApp() {
                     <section className="flex h-[calc(100dvh-5rem)] flex-col">
                         <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-6 pb-6">
                             <HelloHeading />
-                            <p className="mt-4 animate-fade-in text-center text-[15px] text-black/45 [animation-delay:0.5s] motion-reduce:animate-none">
-                                Vitto AI is temporarily turned off.
-                            </p>
                         </div>
 
                 <div
