@@ -18,7 +18,8 @@ const AboutContent = dynamic(() => import("@/components/about-content"));
 const SkillsPage = dynamic(() => import("@/components/skills-page"));
 const ContactContent = dynamic(() => import("@/components/contact-content"));
 
-type ChatMessage = { role: "user" | "assistant"; content: string };
+// `links` adds quick buttons to the site's pages under an assistant reply.
+type ChatMessage = { role: "user" | "assistant"; content: string; links?: boolean };
 type View = "home" | "chat" | "work" | "about" | "skills" | "contact";
 
 // Every view has its own URL. The whole site lives in one persistent layout, so moving between
@@ -94,7 +95,8 @@ function viewFromPath(path: string): View {
 
 const GREETING: ChatMessage = {
     role: "assistant",
-    content: "Hi — I'm Vitto AI. Ask me about Vittorio's work, projects, and how to reach him.",
+    content:
+        "Vitto AI is temporarily turned off. Gemini's free key (about 20 credits a day) has been disabled. Browse the site with the menu under the profile pill, or reach Vittorio at vittorio.shiffman@gmail.com or https://www.linkedin.com/in/vittorio-shiffman-b711952b7.",
 };
 
 const LINK_PATTERN = /(https?:\/\/[^\s]+)|([\w.+-]+@[\w-]+\.[\w.-]+)/g;
@@ -144,10 +146,42 @@ const MENU: { label: string; view: View }[] = [
     { label: "Skills", view: "skills" },
 ];
 
+const QUICK_LINKS: { label: string; view: View }[] = [...MENU, { label: "Contact", view: "contact" }];
+
 export default function SiteApp() {
     const pathname = usePathname();
     const router = useRouter();
-    const view = viewFromPath(pathname);
+    // The URL only updates after Next's round-trip for the route, which can take seconds in dev.
+    // Show the requested page right away and let the pathname catch up.
+    const [pendingView, setPendingView] = useState<View | null>(null);
+    const view = pendingView ?? viewFromPath(pathname);
+
+    useEffect(() => {
+        setPendingView((p) => (p && VIEW_PATHS[p] === pathname ? null : p));
+    }, [pathname]);
+
+    useEffect(() => {
+        const onPop = () => setPendingView(null);
+        window.addEventListener("popstate", onPop);
+        return () => window.removeEventListener("popstate", onPop);
+    }, []);
+
+    // Warm the other routes and page chunks once the browser is idle, so the first visit to each is quick.
+    useEffect(() => {
+        const warm = () => {
+            (Object.values(VIEW_PATHS) as string[]).forEach((p) => router.prefetch(p));
+            void import("@/components/work-page");
+            void import("@/components/about-content");
+            void import("@/components/skills-page");
+            void import("@/components/contact-content");
+        };
+        if (typeof window.requestIdleCallback === "function") {
+            const id = window.requestIdleCallback(warm, { timeout: 3000 });
+            return () => window.cancelIdleCallback(id);
+        }
+        const id = window.setTimeout(warm, 1500);
+        return () => window.clearTimeout(id);
+    }, [router]);
     const [input, setInput] = useState("");
     const [loading, setLoading] = useState(false);
     const [messages, setMessages] = useState<ChatMessage[]>([GREETING]);
@@ -173,7 +207,10 @@ export default function SiteApp() {
     }, [view]);
 
     function openView(next: View) {
-        if (next !== view) router.push(VIEW_PATHS[next], { scroll: false });
+        if (next !== view) {
+            setPendingView(VIEW_PATHS[next] === pathname ? null : next);
+            router.push(VIEW_PATHS[next], { scroll: false });
+        }
         setMenuOpen(false);
         setScrolled(false);
         scrollRef.current?.scrollTo({ top: 0 });
@@ -224,13 +261,13 @@ export default function SiteApp() {
             if (!res.ok) {
                 setMessages([
                     ...next,
-                    { role: "assistant", content: data.error || "Something went wrong." },
+                    { role: "assistant", content: data.error || "Something went wrong.", links: true },
                 ]);
             } else {
                 setMessages([...next, { role: "assistant", content: data.text }]);
             }
         } catch {
-            setMessages([...next, { role: "assistant", content: "Could not reach the assistant." }]);
+            setMessages([...next, { role: "assistant", content: "Could not reach the assistant.", links: true }]);
         } finally {
             setLoading(false);
         }
@@ -269,6 +306,24 @@ export default function SiteApp() {
                     <Send className="h-3.5 w-3.5" />
                 </button>
             </form>
+        );
+    }
+
+    function renderQuickLinks(className: string) {
+        return (
+            <div className={`flex flex-wrap gap-2 whitespace-normal ${className}`}>
+                {QUICK_LINKS.map((item) => (
+                    <button
+                        key={item.view}
+                        type="button"
+                        onClick={() => openView(item.view)}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-4 py-2 text-[13px] font-medium text-black transition-colors hover:border-black hover:bg-black hover:text-white"
+                    >
+                        {item.label}
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                    </button>
+                ))}
+            </div>
         );
     }
 
@@ -400,7 +455,7 @@ export default function SiteApp() {
                         <div className="flex min-h-0 flex-1 flex-col items-center justify-center px-6 pb-6">
                             <HelloHeading />
                             <p className="mt-4 animate-fade-in text-center text-[15px] text-black/45 [animation-delay:0.5s] motion-reduce:animate-none">
-                                Ask me anything about Vittorio&apos;s work.
+                                Vitto AI is temporarily turned off.
                             </p>
                         </div>
 
@@ -472,11 +527,12 @@ export default function SiteApp() {
                     {conversation.length === 0 ? (
                         <div className="flex flex-1 flex-col items-center justify-center pb-16 text-center">
                             <h1 className="text-[clamp(2.75rem,8vw,5rem)] font-semibold leading-none tracking-[-0.04em]">
-                                Ask me anything.
+                                Chat is off.
                             </h1>
                             <p className="mt-4 max-w-sm text-[15px] text-black/45">
-                                About Vittorio&apos;s work, projects, skills, or how to reach him.
+                                Gemini&apos;s free key (about 20 credits a day) has been disabled. Browse the site, or email / LinkedIn in the menu.
                             </p>
+                            {renderQuickLinks("mt-8 justify-center")}
                         </div>
                     ) : (
                         <div className="mt-6 flex flex-col gap-6">
@@ -493,6 +549,7 @@ export default function SiteApp() {
                                     }
                                 >
                                     {m.role === "assistant" ? linkifyMessage(m.content) : m.content}
+                                    {m.role === "assistant" && m.links && renderQuickLinks("mt-4")}
                                 </motion.div>
                             ))}
                             <AnimatePresence>

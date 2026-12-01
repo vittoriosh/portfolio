@@ -92,9 +92,15 @@ function rateLimited(ip: string) {
   return false;
 }
 
+// Flip to false when Gemini (or another provider) is wired up again.
+const CHAT_TEMPORARILY_DISABLED = true;
+
+const CHAT_OFF_MESSAGE =
+  "Vitto AI is temporarily turned off. Gemini's free key (about 20 credits a day) has been disabled. Jump to a page below, or reach Vittorio at vittorio.shiffman@gmail.com or https://www.linkedin.com/in/vittorio-shiffman-b711952b7.";
+
 export async function POST(req: Request) {
-  if (process.env.CHAT_DISABLED === "true") {
-    return Response.json({ error: "Chat is off." }, { status: 503 });
+  if (CHAT_TEMPORARILY_DISABLED || process.env.CHAT_DISABLED === "true") {
+    return Response.json({ error: CHAT_OFF_MESSAGE }, { status: 503 });
   }
 
   const key = process.env.GOOGLE_GENERATIVE_AI_API_KEY;
